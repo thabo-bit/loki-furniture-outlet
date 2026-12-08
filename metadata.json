@@ -1,0 +1,6 @@
+{
+  "name": "Lokife Furniture Outlets",
+  "description": "Style, comfort, and quality for your home. Digital furniture showroom and online store for Lokife Furniture Outlets at 143 Transvaal Road, South Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

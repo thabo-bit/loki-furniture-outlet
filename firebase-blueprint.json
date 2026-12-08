@@ -1,0 +1,278 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Furniture item available in the Lokife Furniture Outlets digital showroom.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 140 },
+        "name": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Headboards", "Beds", "Lounge Furniture", "Dining Furniture", "Accessories"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "craftsmanshipStory": { "type": "string", "maxLength": 1500 },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "stock": { "type": "integer" },
+        "madeToOrder": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "popularity": { "type": "integer" },
+        "images": { "type": "array" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "specs": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "category", "description", "price", "stock", "available", "featured", "images", "colors", "sizes"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer furniture order with delivery/collection details and Manual EFT payment verification status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderRef": { "type": "string", "maxLength": 32 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "deliveryMethod": { "type": "string", "enum": ["collection", "delivery"] },
+        "deliveryAddress": { "type": "object" },
+        "items": { "type": "array" },
+        "promoCode": { "type": "string", "maxLength": 40 },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["manual_eft", "card", "instant_eft", "pay_on_collection"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Pending Verification", "Paid", "Expired", "Failed", "Pay on Collection"] },
+        "orderStatus": {
+          "type": "string",
+          "enum": [
+            "Order Placed",
+            "Payment Pending",
+            "Payment Confirmed",
+            "Processing",
+            "Preparing for Dispatch",
+            "Dispatched",
+            "Out for Delivery",
+            "Ready for Collection",
+            "Completed",
+            "Expired",
+            "Cancelled"
+          ]
+        },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "paymentGatewayNote": { "type": "string", "maxLength": 300 },
+        "proofOfPaymentName": { "type": "string", "maxLength": 160 },
+        "proofOfPaymentData": { "type": "string", "maxLength": 480000 },
+        "proofOfPaymentType": { "type": "string", "enum": ["", "image", "pdf"] },
+        "paymentSubmittedAt": { "type": "string", "maxLength": 64 },
+        "paymentVerifiedAt": { "type": "string", "maxLength": 64 },
+        "paymentDeadlineAt": { "type": "string", "maxLength": 64 },
+        "latestUpdate": { "type": "string", "maxLength": 300 },
+        "estimatedDelivery": { "type": "string", "maxLength": 80 },
+        "paymentSecret": { "type": "string", "maxLength": 128 },
+        "clientVerificationToken": { "type": "string", "maxLength": 128 },
+        "emailTrackingHash": { "type": "string", "maxLength": 64 },
+        "phoneTrackingHash": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderRef", "customerName", "email", "phone", "deliveryMethod", "items", "subtotal", "totalAmount", "paymentMethod", "paymentStatus", "orderStatus", "paymentSecret", "emailTrackingHash", "phoneTrackingHash"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII order status projection keyed by SHA-256 of orderRef + contact.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderRef": { "type": "string", "maxLength": 32 },
+        "deliveryMethod": { "type": "string", "enum": ["collection", "delivery"] },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "maxLength": 40 },
+        "orderStatus": { "type": "string", "maxLength": 40 },
+        "latestUpdate": { "type": "string", "maxLength": 300 },
+        "estimatedDelivery": { "type": "string", "maxLength": 80 },
+        "paymentDeadlineAt": { "type": "string", "maxLength": 64 },
+        "paymentSubmittedAt": { "type": "string", "maxLength": 64 },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "itemsSummary": { "type": "array" },
+        "clientVerificationToken": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderRef", "deliveryMethod", "paymentMethod", "paymentStatus", "orderStatus", "totalAmount", "itemsSummary"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Promotional discount codes managed by store administration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 120 },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "title", "discountType", "discountValue", "active"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer testimonial and star rating.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 80 },
+        "productName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "integer" },
+        "quote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerName", "rating", "quote"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer showroom contact message.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["New", "Replied", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "message", "status"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Customer email subscribed to showroom collections.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global showroom configuration, banking details, delivery fees, and operating hours.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 100 },
+        "slogan": { "type": "string", "maxLength": 140 },
+        "address": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 160 },
+        "localDeliveryFee": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "bankName": { "type": "string", "maxLength": 80 },
+        "accountHolder": { "type": "string", "maxLength": 100 },
+        "accountNumber": { "type": "string", "maxLength": 40 },
+        "branchCode": { "type": "string", "maxLength": 20 },
+        "operatingHours": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "address", "phone", "whatsapp", "localDeliveryFee"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Customer engagement funnel telemetry event (view, quick_view, add_to_cart, checkout_start, purchase, whatsapp_click).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "eventType": { "type": "string", "enum": ["product_view", "quick_view", "add_to_cart", "checkout_start", "purchase", "whatsapp_click"] },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "value": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "eventType"]
+    },
+    "CustomOrder": {
+      "title": "CustomOrder",
+      "description": "Bespoke customer-designed furniture commission submitted from the Custom Order builder.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "customRef": { "type": "string", "maxLength": 32 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "pieceType": { "type": "string", "maxLength": 80 },
+        "sizeMode": { "type": "string", "enum": ["standard", "custom"] },
+        "dimensions": { "type": "string", "maxLength": 120 },
+        "upholsteryStyle": { "type": "string", "maxLength": 80 },
+        "fabricAndColor": { "type": "string", "maxLength": 80 },
+        "timberFinish": { "type": "string", "maxLength": 80 },
+        "deliveryMethod": { "type": "string", "enum": ["collection", "delivery"] },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "referenceImage": { "type": "string", "maxLength": 350000 },
+        "estimatedPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["Requested", "Quoted", "In Production", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customRef", "customerName", "email", "phone", "pieceType", "dimensions", "fabricAndColor", "estimatedPrice", "status"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog of Lokife furniture products."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Full customer orders with PII restricted to admin and order creator."
+    },
+    "/customOrders/{customOrderId}": {
+      "schema": { "$ref": "#/entities/CustomOrder" },
+      "description": "Bespoke customer-configured furniture requests."
+    },
+    "/orderTracking/{trackingHash}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status lookup keyed by SHA-256(orderRef:contact)."
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Active and scheduled promotional codes."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer testimonials displayed on the showroom homepage."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Showroom customer enquiries."
+    },
+    "/newsletterSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription emails."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Showroom contact, delivery fee, and banking settings."
+    },
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Engagement funnel events for admin sales and engagement analytics."
+    }
+  }
+}
